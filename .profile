@@ -109,6 +109,12 @@ if [ -f /opt/homebrew/bin/brew ]; then
   export PREFIX="$(brew --prefix)"
 fi
 
+# Termux configuration
+if [ -n "$TERMUX_VERSION" ]; then
+  export SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem
+  export SSL_CERT_DIR=$PREFIX/etc/tls
+fi
+
 # Work configuration
 if [ -f "$HOME/work.sh" ]; then
   source "$HOME/work.sh"
