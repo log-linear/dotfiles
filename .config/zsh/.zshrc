@@ -246,15 +246,15 @@ RPROMPT='$(git_prompt_string)'
 
 #================================= Functions ===================================
 
-# Allow foot to open new terminals in the same directory
-function osc7 {
-    setopt localoptions extendedglob
-    input=( ${(s::)PWD} )
-    uri=${(j::)input/(#b)([^A-Za-z0-9_.\!~*\'\(\)-\/])/%${(l:2::0:)$(([##16]#match))}}
-    print -n "\e]7;file://${HOSTNAME}${uri}\e\\"
-}
-add-zsh-hook -Uz chpwd osc7
-
+# # Allow foot to open new terminals in the same directory
+# function osc7 {
+#     setopt localoptions extendedglob
+#     input=( ${(s::)PWD} )
+#     uri=${(j::)input/(#b)([^A-Za-z0-9_.\!~*\'\(\)-\/])/%${(l:2::0:)$(([##16]#match))}}
+#     print -n "\e]7;file://${HOSTNAME}${uri}\e\\"
+# }
+# add-zsh-hook -Uz chpwd osc7
+#
 #============================= External programs ===============================
 # Smart cd replacement
 eval "$(zoxide init zsh)"

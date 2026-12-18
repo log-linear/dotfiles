@@ -42,6 +42,7 @@ usql = "latest"
 "pipx:pylyzer" = "latest"
 "pipx:jupytext" = "latest"
 "pipx:nbdime" = "latest"
+ty = "latest"
 # "pipx:databricks-sql-cli" = "latest"
 
 [settings]
