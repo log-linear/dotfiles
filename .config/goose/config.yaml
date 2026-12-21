@@ -99,3 +99,4 @@ GOOSE_MODE: auto
 GOOSE_TELEMETRY_ENABLED: false
 GOOSE_THINKING_EFFORT: medium
 GOOSE_MAX_TOKENS: 32768
+CONTEXT_FILE_NAMES: ["AGENTS.md", ".goosehints", "CLAUDE.md", "project_rules.txt"]
