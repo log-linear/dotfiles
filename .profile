@@ -82,16 +82,27 @@ export RUFF_CACHE_DIR=$XDG_CACHE_HOME/ruff
 export OLLAMA_API_BASE=http://127.0.0.1:11434
 
 # Linux configuration
-if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+# Auto-start niri on tty1 only. The guard must not fire inside an already
+# running session, so check WAYLAND_DISPLAY too (DISPLAY is only set once
+# xwayland-satellite comes up, which is later than this script runs).
+if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
   # Set-up desktop environment
   export MOZ_DBUS_REMOTE=1
   export MOZ_ENABLE_WAYLAND=1
   export BEMENU_BACKEND="wayland"
   export XDG_CURRENT_DESKTOP="niri"
   export XDG_SESSION_TYPE="wayland"
-  eval "$(gnome-keyring-daemon --start)"
-  export SSH_AUTH_SOCK
-  exec niri-session
+
+  # gnome-keyring is socket-activated (gnome-keyring-daemon.socket) and unlocked
+  # at login by pam_gnome_keyring.so, so there is already a daemon by the time
+  # this runs: starting another one only prints "discover_other_daemon: 1".
+  # It no longer provides an SSH agent either (51.x ships pkcs11+secrets only);
+  # SSH_AUTH_SOCK is set by keychain in .zshrc.
+
+  # NOTE the required `-l`: niri-session re-execs a *login* shell
+  # (`exec -l $SHELL -c 'niri-session -l'`) which sources this file again.
+  # Without `-l` that second pass re-runs this exec and recurses forever.
+  exec niri-session -l
 fi
 
 # WSL configuration
